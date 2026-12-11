@@ -814,13 +814,25 @@ class LocalCopyHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/bookings":
             self._send_json(200, {"bookings": load_json(BOOKINGS_FILE, [])})
             return
-        # Serve shared data/prompts JSON cleanly even when serving from dist/
-        if parsed.path in ("/prompts/prompt-templates.json", "/data/business-presets.json"):
+        # Serve shared data/prompts/output assets cleanly even when serving from dist/
+        if parsed.path in (
+            "/prompts/prompt-templates.json",
+            "/data/business-presets.json",
+            "/prompts/coffee-website.html",
+            "/prompts/clinic-website.html",
+            "/output/coffee.html",
+            "/output/clinic.html",
+        ):
             target = ROOT_DIR / parsed.path.lstrip("/")
             if target.exists():
                 data = target.read_bytes()
+                ctype = (
+                    "text/html; charset=utf-8"
+                    if target.suffix.lower() == ".html"
+                    else "application/json; charset=utf-8"
+                )
                 self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Type", ctype)
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)

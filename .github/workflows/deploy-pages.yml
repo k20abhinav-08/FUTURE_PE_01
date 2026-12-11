@@ -32,6 +32,11 @@ jobs:
       - name: Build production app
         working-directory: app
         run: npm run build
+      - name: Include prompts and output websites in Pages bundle
+        run: |
+          mkdir -p app/dist/prompts app/dist/output
+          cp prompts/coffee-website.html prompts/clinic-website.html app/dist/prompts/
+          cp output/coffee.html output/clinic.html app/dist/output/
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
