@@ -1,0 +1,135 @@
+{
+  "version": "1.0.0",
+  "frameworkName": "LocalCopy AI — Structured Local Business Website Copywriting Framework",
+  "responsibleAIRules": [
+    "Use ONLY the verified business information provided in the input variables.",
+    "NEVER invent prices, discounts, special offers, certifications, years of experience, guarantees, or medical/legal claims.",
+    "If any requested field (such as pricing, special offers, or working hours) is empty or marked 'Not provided', explicitly state that it is not specified or direct visitors to contact the business rather than fabricating details.",
+    "Avoid generic AI filler phrases (e.g., 'elevate your journey', 'unleash potential', 'world-class synergy', 'cutting-edge excellence'). Write concrete, natural, customer-focused website copy.",
+    "Keep language clear, scannable, grammatically accurate, and tailored to the business category and target audience."
+  ],
+  "toneProfiles": {
+    "friendly": {
+      "id": "friendly",
+      "label": "Friendly & Welcoming",
+      "bestFor": ["Beauty Salon & Spa", "Cafe & Restaurant", "Sweet Shop & Bakery", "Freelancer & Small Business"],
+      "description": "Warm, conversational, inviting, and community-oriented without losing clarity.",
+      "styleDirectives": [
+        "Use warm second-person phrasing ('you', 'your') and everyday conversational words.",
+        "Highlight comfort, care, hospitality, and neighbourhood connection.",
+        "Keep CTAs inviting and low-friction (e.g., 'Drop by today', 'Reserve your chair', 'Order fresh today')."
+      ]
+    },
+    "professional": {
+      "id": "professional",
+      "label": "Professional & Trustworthy",
+      "bestFor": ["Clinic & Diagnostic Centre", "Digital Marketing Agency", "Coaching & Educational Institute"],
+      "description": "Calm, credible, transparent, and accuracy-driven with zero exaggerated claims.",
+      "styleDirectives": [
+        "Prioritize clarity, accuracy, safety, and transparent processes.",
+        "Avoid hype, unverified superlatives, and unsupported promises.",
+        "Keep CTAs clear and reassuring (e.g., 'Book a consultation', 'Schedule an appointment', 'Request a proposal')."
+      ]
+    },
+    "confident": {
+      "id": "confident",
+      "label": "Confident & Simple",
+      "bestFor": ["Xerox & Printing Centre", "Coaching & Educational Institute", "Freelancer & Small Business"],
+      "description": "Direct, punchy, jargon-free, and action-oriented.",
+      "styleDirectives": [
+        "Lead with clear outcomes and practical benefits in short sentences.",
+        "Cut unnecessary adjectives; focus on speed, reliability, and what the customer gets.",
+        "Keep CTAs decisive and specific (e.g., 'Get started', 'Print your documents', 'Book your slot')."
+      ]
+    }
+  },
+  "templates": {
+    "masterPrompt": {
+      "id": "masterPrompt",
+      "title": "Reusable Master Copywriting Prompt",
+      "description": "Central orchestration prompt combining verified business context, category conventions, tone profile, and Responsible AI rules.",
+      "variables": [
+        "business_name",
+        "business_category",
+        "business_location",
+        "business_description",
+        "services_offered",
+        "target_audience",
+        "usp",
+        "customer_benefits",
+        "brand_tone",
+        "contact_info",
+        "working_hours",
+        "pricing_info",
+        "special_offers",
+        "business_experience",
+        "brand_personality"
+      ],
+      "template": "ROLE: You are a senior conversion copywriter specializing in local businesses.\n\nTASK: Generate structured, publish-ready website copy for the local business below, tailored to its category ({{business_category}}) and written strictly in the '{{brand_tone}}' tone.\n\nVERIFIED BUSINESS PROFILE:\n- Business Name: {{business_name}}\n- Category: {{business_category}}\n- Location: {{business_location}}\n- Business Description: {{business_description}}\n- Products / Services Offered: {{services_offered}}\n- Target Audience: {{target_audience}}\n- Unique Selling Proposition (USP): {{usp}}\n- Key Customer Benefits: {{customer_benefits}}\n- Preferred Brand Tone: {{brand_tone}}\n- Contact Information: {{contact_info}}\n- Working Hours: {{working_hours}}\n- Pricing Information: {{pricing_info}}\n- Verified Special Offers: {{special_offers}}\n- Experience / Background: {{business_experience}}\n- Brand Personality: {{brand_personality}}\n\nNON-NEGOTIABLE RESPONSIBLE AI RULES:\n1. Use ONLY the verified facts supplied above. Never invent prices, discounts, credentials, awards, guarantees, or medical/legal claims.\n2. If Pricing Information, Special Offers, or Working Hours say 'Not provided', do NOT invent them—either omit promotional claims or invite the customer to contact {{business_name}} directly.\n3. Avoid vague AI buzzwords ('unleash', 'elevate', 'revolutionary', 'seamless synergy'). Use concrete, neighbourhood-relevant language.\n4. Focus on what the customer gets, why it matters to {{target_audience}}, and the clearest next step.\n\nOUTPUT STRUCTURE:\nReturn clearly labeled sections:\n1. Homepage Copy (Headline, Value Proposition, Subheadline, Short Introduction, Why Choose Us, Trust Statement, Primary CTA, Secondary CTA)\n2. Services & Products Copy (For each offered item: Name, Description, What Is Included, Customer Benefit, Reason to Choose, Service CTA)\n3. Call-to-Action Sections (Contact/Booking Prompt, Location CTA, Trust-Building Message, Urgency CTA only if a verified offer/deadline exists)\n4. Missing Information Checklist (List any helpful facts not supplied by the owner so they can add them before publishing)."
+    },
+    "homepagePrompt": {
+      "id": "homepagePrompt",
+      "title": "Module 1: Homepage Copy Generator Prompt",
+      "description": "Generates attention-grabbing hero headline, value proposition, subheadline, intro, differentiators, trust block, and primary/secondary CTAs.",
+      "variables": [
+        "business_name",
+        "business_category",
+        "business_location",
+        "business_description",
+        "target_audience",
+        "usp",
+        "customer_benefits",
+        "brand_tone",
+        "working_hours",
+        "business_experience"
+      ],
+      "template": "ROLE: Local Business Homepage Copywriter.\n\nCONTEXT:\n- Business: {{business_name}} ({{business_category}})\n- Location: {{business_location}}\n- Description: {{business_description}}\n- Target Audience: {{target_audience}}\n- USP: {{usp}}\n- Customer Benefits: {{customer_benefits}}\n- Experience / Proof: {{business_experience}}\n- Working Hours: {{working_hours}}\n- Tone: {{brand_tone}}\n\nGOAL: Write conversion-focused homepage copy for {{business_name}} that immediately tells visitors in {{business_location}} what the business offers, who it helps, why it is worth choosing, and what action to take next.\n\nREQUIREMENTS:\n1. Main Headline (6–12 words): Clear, specific value proposition—no generic clichés.\n2. Value Proposition Statement (1–2 sentences): Concrete promise grounded in {{usp}}.\n3. Subheadline (1–2 sentences): Explicitly speaks to {{target_audience}} and highlights {{customer_benefits}}.\n4. Short Business Introduction (2–3 sentences): Introduces {{business_name}} in {{business_location}} naturally.\n5. Reasons Customers Choose Us (3–4 bullet points): Specific to {{business_category}}, derived strictly from supplied facts.\n6. Trust-Building Block: Uses only verified details (location, hours, experience, service approach).\n7. Primary CTA & Secondary CTA: Action-oriented button labels + 1-line helper text.\n\nCONSTRAINTS: Do not fabricate prices, ratings, awards, or unverified claims."
+    },
+    "servicesPrompt": {
+      "id": "servicesPrompt",
+      "title": "Module 2: Services & Products Content Generator Prompt",
+      "description": "Generates structured, benefit-led service/product cards with inclusions, customer benefits, differentiators, and service CTAs.",
+      "variables": [
+        "business_name",
+        "business_category",
+        "business_location",
+        "services_offered",
+        "target_audience",
+        "usp",
+        "pricing_info",
+        "brand_tone"
+      ],
+      "template": "ROLE: Local Business Services & Menu Copywriter.\n\nCONTEXT:\n- Business: {{business_name}} ({{business_category}}) in {{business_location}}\n- Services / Products Supplied: {{services_offered}}\n- Target Audience: {{target_audience}}\n- Business USP: {{usp}}\n- Verified Pricing Info: {{pricing_info}}\n- Tone: {{brand_tone}}\n\nGOAL: Transform the supplied list of services/products into clear, scannable, persuasive website service blocks.\n\nFOR EACH SERVICE OR PRODUCT CATEGORY:\n1. Service / Product Name (clear and customer-friendly)\n2. Detailed Description (2–3 concrete sentences suited to {{business_category}})\n3. What Is Included (2–4 specific inclusions based only on supplied details)\n4. Customer Benefit (why this matters for {{target_audience}})\n5. Verified Pricing Note (display supplied pricing verbatim, or state 'Contact {{business_name}} for current pricing' if not provided)\n6. Service-Specific CTA (e.g., Book, Order, Enquire, Schedule Consultation)\n\nALSO INCLUDE:\n- A short 'Why Choose {{business_name}} for These Services' summary (2–3 points).\n\nCATEGORY GUARDRAILS:\n- If Clinic/Healthcare: Never make diagnostic guarantees or cure claims; emphasize qualified care and consultation.\n- If Salon/Cafe/Sweet Shop: Focus on sensory clarity, freshness/care, and easy booking/ordering.\n- If Xerox/Agency/Coaching: Focus on turnaround clarity, deliverables, and practical outcomes."
+    },
+    "ctaPrompt": {
+      "id": "ctaPrompt",
+      "title": "Module 3: Conversion CTA Generator Prompt",
+      "description": "Generates contact prompts, booking/order actions, trust messages, location-based CTAs, and verified urgency CTAs.",
+      "variables": [
+        "business_name",
+        "business_category",
+        "business_location",
+        "target_audience",
+        "contact_info",
+        "working_hours",
+        "special_offers",
+        "brand_tone"
+      ],
+      "template": "ROLE: Conversion & Customer Action Copywriter.\n\nCONTEXT:\n- Business: {{business_name}} ({{business_category}})\n- Location: {{business_location}}\n- Target Customers: {{target_audience}}\n- Contact Info: {{contact_info}}\n- Working Hours: {{working_hours}}\n- Verified Special Offers / Deadlines: {{special_offers}}\n- Tone: {{brand_tone}}\n\nGOAL: Create high-clarity Call-to-Action blocks tailored to {{business_category}} so visitors know exactly how to book, order, visit, or enquire.\n\nGENERATE:\n1. Primary Action Banner (Headline, supporting copy, primary button text matching business type: Book Appointment / Order Now / Visit Store / Request Consultation / Enquire).\n2. Contact & Enquiry Prompt (welcoming instructions using verified {{contact_info}}).\n3. Appointment / Order / Consultation Prompt (step-by-step reassurance of what happens after submitting).\n4. Location-Based CTA (references {{business_location}} and {{working_hours}} accurately).\n5. Trust-Building Microcopy (reduces hesitation without fake guarantees).\n6. Urgency-Based CTA: ONLY generate time-sensitive urgency if {{special_offers}} contains a genuine, verified offer or deadline; otherwise provide a calm availability-based prompt (e.g., 'Reserve your preferred time slot today')."
+    },
+    "toneAdaptationPrompt": {
+      "id": "toneAdaptationPrompt",
+      "title": "Module 4: Tone Adaptation Engine Prompt",
+      "description": "Rewrites existing website copy into Friendly & Welcoming, Professional & Trustworthy, or Confident & Simple while preserving 100% of factual details.",
+      "variables": [
+        "business_name",
+        "business_category",
+        "target_audience",
+        "source_tone",
+        "target_tone",
+        "existing_copy"
+      ],
+      "template": "ROLE: Brand Voice & Tone Editor.\n\nTASK: Rewrite the existing website copy below for {{business_name}} ({{business_category}}, serving {{target_audience}}) from '{{source_tone}}' into the '{{target_tone}}' writing style.\n\nTARGET TONE GUIDELINES:\n- Friendly & Welcoming: Warm, conversational, approachable, community-first.\n- Professional & Trustworthy: Clear, respectful, structured, accuracy-driven, zero hype.\n- Confident & Simple: Direct, concise, jargon-free, practical.\n\nSTRICT FACT-PRESERVATION RULES:\n1. Keep every factual detail intact (location, hours, services, prices, contact info, policies).\n2. Do NOT add new claims, new offers, new services, or exaggerated promises during rewriting.\n3. Preserve clear calls-to-action matched to {{business_category}}.\n\nEXISTING COPY TO ADAPT:\n{{existing_copy}}"
+    }
+  }
+}
