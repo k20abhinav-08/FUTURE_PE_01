@@ -55,7 +55,7 @@ All prompt templates live in [prompts/prompt-templates.json](prompts/prompt-temp
 ---
 
 ## 5. Repository Structure & Assignment Deliverables
-- `prompts/` — Structured Master & Module prompt templates (`prompts/prompt-templates.json`)
+- `prompts/` — Structured Master & Module prompt templates (`prompts/prompt-templates.json`) + standalone generated website code for Coffee (`prompts/coffee-website.html`) and Clinic (`prompts/clinic-website.html`)
 - `docs/` — Prompt logic & multi-business testing guide (`docs/PROMPT_ENGINEERING_FRAMEWORK.md`) + complete generated copy outputs (`docs/GENERATED_OUTPUTS.md`)
 - `data/` — Verified real client + Salon, Sweet Shop, Clinic, Xerox, Coaching, Agency presets (`data/business-presets.json`)
 - `app/` — Full React + TypeScript + Tailwind + Three.js studio (`app/src/`) and secure Python API server (`app/server.py`)
