@@ -283,14 +283,7 @@ export function CategoryThreeCanvas({ category }: CategoryThreeCanvasProps) {
     }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let pointerX = 0;
-    let pointerY = 0;
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      pointerX = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 0.45;
-      pointerY = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 0.35;
-    };
-    window.addEventListener("pointermove", onPointerMove);
+    const ROTATION_RAD_PER_SEC = THREE.MathUtils.degToRad(10); // 10 degrees per second
 
     const resizeObserver = new ResizeObserver(() => {
       const w = container.clientWidth || 600;
@@ -304,14 +297,14 @@ export function CategoryThreeCanvas({ category }: CategoryThreeCanvasProps) {
     let frameId = 0;
     const clock = new THREE.Clock();
     const renderLoop = () => {
-      const t = clock.getElapsedTime();
+      const delta = Math.min(clock.getDelta(), 0.1);
+      const t = clock.elapsedTime;
       if (!reducedMotion) {
+        stage.rotation.y += ROTATION_RAD_PER_SEC * delta;
         animatedItems.forEach((item) => {
           item.mesh.position.y = item.baseY + Math.sin(t * item.speed + item.phase) * 0.1;
-          if (item.spin) item.mesh.rotation.y += item.spin * 0.012;
+          if (item.spin && item.mesh !== stage) item.mesh.rotation.y += item.spin * 0.012;
         });
-        stage.rotation.x += (pointerY - stage.rotation.x) * 0.04;
-        stage.rotation.z += (-pointerX * 0.25 - stage.rotation.z) * 0.04;
       }
       renderer.render(scene, camera);
       if (!reducedMotion) {
@@ -323,7 +316,6 @@ export function CategoryThreeCanvas({ category }: CategoryThreeCanvasProps) {
     return () => {
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
       renderer.dispose();
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {

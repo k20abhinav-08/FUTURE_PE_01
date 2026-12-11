@@ -161,8 +161,8 @@ export default function App() {
       .catch(() => setServerBadge("Client Prompt Engine Ready"));
 
     Promise.all([
-      fetch("/prompts/prompt-templates.json").then((r) => r.json()),
-      fetch("/data/business-presets.json").then((r) => r.json()),
+      fetch("./prompts/prompt-templates.json").then((r) => r.json()),
+      fetch("./data/business-presets.json").then((r) => r.json()),
     ])
       .then(([tplJson, presetJson]) => {
         setTemplates(tplJson);
