@@ -2,6 +2,8 @@
 
 A structured AI-powered website copywriting framework and full-stack **React + TypeScript + Vite + Tailwind CSS + Three.js + Python** application designed to help local businesses generate clear, persuasive, conversion-focused website copy without fabricating prices, offers, or unverified claims.
 
+> **Live Website (Built with Lovable):** [Launch Live Website Showcase](https://lovable.dev/projects/b54698dc-aafb-54be-964b-52ec57bc268d)
+
 ---
 
 ## 1. Selected Real Local Business (Sample Client)
@@ -31,7 +33,7 @@ All prompt templates live in [prompts/prompt-templates.json](prompts/prompt-temp
 ---
 
 ## 3. Live Website Showcase (Built with Lovable)
-- **Lovable Website Project:** https://lovable.dev/projects/b54698dc-aafb-54be-964b-52ec57bc268d
+- **Live Link:** [Launch Live Website Showcase](https://lovable.dev/projects/b54698dc-aafb-54be-964b-52ec57bc268d) (`https://lovable.dev/projects/b54698dc-aafb-54be-964b-52ec57bc268d`)
 - **What Was Built:** The complete local-business website generated from our structured prompt + verified copy set in **Lovable**, featuring Homepage copy, Services/Menu blocks, Conversion CTAs, and a Three.js 3D hero visual with continuous **10°/sec auto-rotation** (replacing pointer-follow tilt for smooth passive motion).
 
 ---
