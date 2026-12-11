@@ -94,7 +94,7 @@ while enforcing 100% fact preservation.
 
 ## 4. Multi-Business Reusability & Testing Summary
 
-All four test scenarios + the primary sample client are pre-loaded in `data/business-presets.json` and executable inside `index.html` (both the Copywriter Studio and the Live Sample Website view):
+All four test scenarios + the primary sample client are pre-loaded in `data/business-presets.json` and executable inside `app/index.html` (both the Copywriter Studio and the Live Sample Website view):
 
 1. **Sample Client — Blue Tokai Coffee Roasters (Cafe & Restaurant, Friendly & Welcoming):**
    - Produces warm, neighbourhood-grounded cafe copy highlighting single-origin pour-overs, all-day sourdough breakfast, custom-ground retail beans, and Defence Colony location/hours without fabricating menu prices.
@@ -111,8 +111,8 @@ All four test scenarios + the primary sample client are pre-loaded in `data/busi
 
 ## 5. Using Generated Outputs with AI Website Builders & LLMs
 
-- **ChatGPT / Claude / Google Gemini:** Open the **Prompt Inspector** tab in `index.html`, select *Master Prompt* or any individual module, click **Copy Prompt**, and paste directly into your LLM chat.
+- **ChatGPT / Claude / Google Gemini:** Open the **Prompt Inspector** tab in the web app (`app/index.html`), select *Master Prompt* or any individual module, click **Copy Prompt**, and paste directly into your LLM chat.
 - **Lovable / Framer AI:**
-  1. Generate and refine your copy inside `index.html` (or use the structured prompts in `prompts/prompt-templates.json`).
+  1. Generate and refine your copy inside `app/index.html` (or use the structured prompts in `prompts/prompt-templates.json`).
   2. Click **Copy All (Markdown)** in the **Export & Drafts** tab (or **Export Publishable .html Website**).
   3. Paste the structured prompt and verified copy sections directly into Lovable or Framer AI so the builder designs the live site around real, verified copy instead of placeholder text.

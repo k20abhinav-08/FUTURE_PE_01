@@ -52,27 +52,28 @@ All prompt templates live in [prompts/prompt-templates.json](prompts/prompt-temp
 
 ---
 
-## 5. Repository Contents & Assignment Deliverables
-- `prompts/prompt-templates.json` — Structured Master & Module prompts
-- `data/business-presets.json` — Verified real client + Salon, Sweet Shop, Clinic, Xerox, Coaching, Agency presets
-- `docs/PROMPT_ENGINEERING_FRAMEWORK.md` — Prompt logic, variable schema, and multi-business testing guide
-- `docs/GENERATED_OUTPUTS.md` — Complete generated copy sets (Homepage, Services, CTAs) across sample businesses and tones
-- `src/` — React + TypeScript + Tailwind + Three.js application
-- `server.py` — Secure Python API server & production static host
+## 5. Repository Structure & Assignment Deliverables
+- `prompts/` — Structured Master & Module prompt templates (`prompts/prompt-templates.json`)
+- `docs/` — Prompt logic & multi-business testing guide (`docs/PROMPT_ENGINEERING_FRAMEWORK.md`) + complete generated copy outputs (`docs/GENERATED_OUTPUTS.md`)
+- `data/` — Verified real client + Salon, Sweet Shop, Clinic, Xerox, Coaching, Agency presets (`data/business-presets.json`)
+- `app/` — Full React + TypeScript + Tailwind + Three.js studio (`app/src/`) and secure Python API server (`app/server.py`)
 
 ---
 
 ## 6. Run Locally
 ```powershell
-# 1. Install frontend packages
+# 1. Enter the app directory
+cd app
+
+# 2. Install frontend packages
 npm install
 
-# 2. Build production bundle (into dist/)
+# 3. Build production bundle (into app/dist/)
 npm run build
 
-# 3. Optional: copy .env.example to .env and add GEMINI_API_KEY or OPENAI_API_KEY
+# 4. Optional: copy .env.example to .env and add GEMINI_API_KEY or OPENAI_API_KEY
 
-# 4. Start backend + serve app on http://127.0.0.1:8000
+# 5. Start backend + serve app on http://127.0.0.1:8000
 python server.py
 ```
-For hot-reload development, run `python server.py` in one terminal and `npm run dev` in a second terminal (`http://127.0.0.1:5173`).
+For hot-reload development, run `python server.py` in one terminal and `npm run dev` in a second terminal inside `app/` (`http://127.0.0.1:5173`).

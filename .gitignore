@@ -1,7 +1,7 @@
-node_modules/
-dist/
-.env
+**/node_modules/
+**/dist/
+**/.env
 data/bookings.json
-__pycache__/
+**/__pycache__/
 *.pyc
 .DS_Store

@@ -21,25 +21,26 @@ from typing import Any
 from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
 DIST_DIR = BASE_DIR / "dist"
-PROMPTS_FILE = BASE_DIR / "prompts" / "prompt-templates.json"
-BOOKINGS_FILE = BASE_DIR / "data" / "bookings.json"
+PROMPTS_FILE = ROOT_DIR / "prompts" / "prompt-templates.json"
+BOOKINGS_FILE = ROOT_DIR / "data" / "bookings.json"
 
 
 def load_env_file() -> None:
     """Load key=value pairs from .env without overwriting OS environment variables."""
-    env_path = BASE_DIR / ".env"
-    if not env_path.exists():
-        return
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
+    for env_path in (BASE_DIR / ".env", ROOT_DIR / ".env"):
+        if not env_path.exists():
             continue
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip().strip('"').strip("'")
-        if key and key not in os.environ:
-            os.environ[key] = value
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -815,7 +816,7 @@ class LocalCopyHandler(SimpleHTTPRequestHandler):
             return
         # Serve shared data/prompts JSON cleanly even when serving from dist/
         if parsed.path in ("/prompts/prompt-templates.json", "/data/business-presets.json"):
-            target = BASE_DIR / parsed.path.lstrip("/")
+            target = ROOT_DIR / parsed.path.lstrip("/")
             if target.exists():
                 data = target.read_bytes()
                 self.send_response(200)
