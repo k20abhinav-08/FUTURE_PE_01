@@ -820,8 +820,10 @@ class LocalCopyHandler(SimpleHTTPRequestHandler):
             "/data/business-presets.json",
             "/prompts/coffee-website.html",
             "/prompts/clinic-website.html",
+            "/prompts/sweets-website.html",
             "/output/coffee.html",
             "/output/clinic.html",
+            "/output/sweets.html",
         ):
             target = ROOT_DIR / parsed.path.lstrip("/")
             if target.exists():

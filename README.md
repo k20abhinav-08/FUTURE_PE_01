@@ -37,17 +37,21 @@ All prompt templates live in [prompts/prompt-templates.json](prompts/prompt-temp
 - **GitHub Pages Live App:** [https://k20abhinav-08.github.io/FUTURE_PE_01/](https://k20abhinav-08.github.io/FUTURE_PE_01/) (auto-deployed from `app/` via `.github/workflows/deploy-pages.yml`)
 - **Coffee Output Redirect (Live):** [https://k20abhinav-08.github.io/FUTURE_PE_01/output/coffee.html](https://k20abhinav-08.github.io/FUTURE_PE_01/output/coffee.html) → redirects to `prompts/coffee-website.html`
 - **Clinic Output Redirect (Live):** [https://k20abhinav-08.github.io/FUTURE_PE_01/output/clinic.html](https://k20abhinav-08.github.io/FUTURE_PE_01/output/clinic.html) → redirects to `prompts/clinic-website.html`
+- **Sweets Shop Output Redirect (Live):** [https://k20abhinav-08.github.io/FUTURE_PE_01/output/sweets.html](https://k20abhinav-08.github.io/FUTURE_PE_01/output/sweets.html) → redirects to `prompts/sweets-website.html`
 - **Lovable Website Showcase:** [https://local-copy-story-studio.lovable.app](https://local-copy-story-studio.lovable.app)
 - **Lovable Project Reference:** [Open in Lovable](https://lovable.dev/projects/b54698dc-aafb-54be-964b-52ec57bc268d)
 
 ### Lovable Live Website & Studio
-![Lovable Live Website Preview](output/assets/lovable-preview.png)
+![Lovable Live Website Preview](Screenshots/previews/lovable-preview.png)
 
 ### Coffee Website Output (Blue Tokai Coffee Roasters — Indiranagar)
-![Coffee Website Preview](output/assets/coffee-preview.png)
+![Coffee Website Preview](Screenshots/coffee%20shop/Screenshot%202026-12-12%20134448.png)
 
 ### Clinic Website Output (CarePlus Family Clinic & Diagnostics)
-![Clinic Website Preview](output/assets/clinic-preview.png)
+![Clinic Website Preview](Screenshots/clinic%20shop/Screenshot%202026-12-12%20134613.png)
+
+### Sweets Shop Website Output (Kesar Heritage Mithai & Bakes)
+![Sweets Shop Website Preview](Screenshots/sweets%20shop/Screenshot%202026-12-12%20134919.png)
 - **What Was Built:** The complete local-business website generated from our structured prompt + verified copy set in **Lovable**, featuring Homepage copy, Services/Menu blocks, Conversion CTAs, and a Three.js 3D hero visual with continuous **10°/sec auto-rotation** (replacing pointer-follow tilt for smooth passive motion).
 
 ---
@@ -66,8 +70,9 @@ All prompt templates live in [prompts/prompt-templates.json](prompts/prompt-temp
 ---
 
 ## 5. Repository Structure & Assignment Deliverables
-- `prompts/` — Structured Master & Module prompt templates (`prompts/prompt-templates.json`) + standalone generated website code for Coffee (`prompts/coffee-website.html`) and Clinic (`prompts/clinic-website.html`)
-- `output/` — Visual website previews (`output/README.md` + `output/assets/*.png`) and direct client redirect pages (`output/coffee.html` → Coffee website, `output/clinic.html` → Clinic website)
+- `prompts/` — Structured Master & Module prompt templates (`prompts/prompt-templates.json`) + standalone generated website code for Coffee (`prompts/coffee-website.html`), Clinic (`prompts/clinic-website.html`), and Sweets Shop (`prompts/sweets-website.html`)
+- `output/` — Visual launch index (`output/README.md`) and direct client redirect pages (`output/coffee.html`, `output/clinic.html`, `output/sweets.html`)
+- `Screenshots/` — Visual gallery (`Screenshots/README.md`) with Lovable captures for `coffee shop/`, `clinic shop/`, `sweets shop/`, and `previews/`
 - `docs/` — Prompt logic & multi-business testing guide (`docs/PROMPT_ENGINEERING_FRAMEWORK.md`) + complete generated copy outputs (`docs/GENERATED_OUTPUTS.md`)
 - `data/` — Verified real client + Salon, Sweet Shop, Clinic, Xerox, Coaching, Agency presets (`data/business-presets.json`)
 - `app/` — Full React + TypeScript + Tailwind + Three.js studio (`app/src/`) and secure Python API server (`app/server.py`)

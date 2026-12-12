@@ -1,6 +1,6 @@
-# Output Previews — Coffee, Clinic & Lovable Websites
+# Output Previews — Coffee, Clinic, Sweets & Lovable Websites
 
-Visual previews of the generated websites and live showcase. Click any launch link below to open the interactive page directly.
+Visual previews of the generated websites and live Lovable showcase. Click any launch link below to open the interactive page directly.
 
 ---
 
@@ -9,7 +9,7 @@ Visual previews of the generated websites and live showcase. Click any launch li
 - **Source Code:** [`prompts/coffee-website.html`](../prompts/coffee-website.html)
 - **3D Visual:** Three.js Coffee Cup, Sourdough Loaf & Roasted Beans with continuous **10°/sec** auto-rotation
 
-![Blue Tokai Coffee Roasters Website Preview](assets/coffee-preview.png)
+![Blue Tokai Coffee Roasters Website Preview](../Screenshots/coffee%20shop/Screenshot%202026-12-12%20134448.png)
 
 ---
 
@@ -18,12 +18,21 @@ Visual previews of the generated websites and live showcase. Click any launch li
 - **Source Code:** [`prompts/clinic-website.html`](../prompts/clinic-website.html)
 - **3D Visual:** Three.js Calm Clinical Geometry with continuous **10°/sec** auto-rotation
 
-![CarePlus Family Clinic Website Preview](assets/clinic-preview.png)
+![CarePlus Family Clinic Website Preview](../Screenshots/clinic%20shop/Screenshot%202026-12-12%20134613.png)
 
 ---
 
-## 3. Lovable Live Studio & Website Showcase
+## 3. Sweets Shop Website — Kesar Heritage Mithai & Bakes (Jayanagar)
+- **Interactive Redirect Page:** [Open Sweets Website (Live)](https://k20abhinav-08.github.io/FUTURE_PE_01/output/sweets.html) | [`sweets.html`](./sweets.html)
+- **Source Code:** [`prompts/sweets-website.html`](../prompts/sweets-website.html)
+- **3D Visual:** Three.js Glass Mithai Display Showcase with continuous **10°/sec** auto-rotation
+
+![Kesar Heritage Mithai Website Preview](../Screenshots/sweets%20shop/Screenshot%202026-12-12%20134919.png)
+
+---
+
+## 4. Lovable Live Studio & Website Showcase
 - **Live Lovable Website:** [https://local-copy-story-studio.lovable.app](https://local-copy-story-studio.lovable.app)
 - **GitHub Pages Live App:** [https://k20abhinav-08.github.io/FUTURE_PE_01/](https://k20abhinav-08.github.io/FUTURE_PE_01/)
 
-![Lovable Website Preview](assets/lovable-preview.png)
+![Lovable Website Preview](../Screenshots/previews/lovable-preview.png)
